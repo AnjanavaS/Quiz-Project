@@ -1,0 +1,11 @@
+QuestionNo,Question,OptionA,OptionB,OptionC,OptionD,CorrectOption
+1,What does HTML stand for?,Hyper Text Markup Language,High Transfer Markup Language,Hyper Transfer Mode Language,High Text Markup Language,A
+2,Which keyword is used to declare a variable in Java?,var,let,"int / String (typed)",define,C
+3,What is the correct syntax to print output in Java?,"print('Hello')","echo 'Hello'","System.out.println('Hello')","console.log('Hello')",C
+4,Which data structure follows LIFO order?,Queue,Stack,Array,Linked List,B
+5,What is the default value of a boolean variable in Java?,true,null,0,false,D
+6,Which CSS property changes text colour?,font-color,text-color,color,foreground,C
+7,Which HTTP method is used to send data to a server?,GET,DELETE,HEAD,POST,D
+8,What does OOP stand for?,Object Oriented Programming,Open Operational Process,Ordered Object Protocol,Object Output Procedure,A
+9,Which symbol is used for single-line comments in Java?,#,/* */,//,--,C
+10,What extension does a Java source file typically use?,.jav,.java,.class,.js,B

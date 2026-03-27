@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Quiz & Evaluation Portal</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --primary: #185fa5;
+        --primary-light: #e6f1fb;
+        --primary-dark: #0c447c;
+        --success: #3b6d11;
+        --success-light: #eaf3de;
+        --danger: #a32d2d;
+        --danger-light: #fcebeb;
+        --warning: #ba7517;
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --surface2: #f0f2f5;
+        --border: rgba(0, 0, 0, 0.12);
+        --text: #1a1a1a;
+        --text-muted: #666;
+        --radius: 10px;
+        --radius-sm: 6px;
+      }
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-image:
+          linear-gradient(135deg, #0f0c29, #302b63, #24243e),
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 40px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 40px
+          );
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 2rem 1rem;
+        background-size: 200% 200%;
+        animation: glowMove 12s ease infinite;
+      }
+      .portal {
+        width: 100%;
+        max-width: 640px;
+      }
+
+      /* Header */
+      .portal-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .portal-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--primary);
+        margin-bottom: 10px;
+      }
+      .portal-logo svg {
+        width: 28px;
+        height: 28px;
+        fill: #fff;
+      }
+      .portal-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .portal-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+
+      /* Card */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      }
+
+      /* Badge */
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 1rem;
+      }
+      .badge-blue {
+        background: var(--primary-light);
+        color: var(--primary-dark);
+      }
+      .badge-green {
+        background: var(--success-light);
+        color: var(--success);
+      }
+      .badge-red {
+        background: var(--danger-light);
+        color: var(--danger);
+      }
+
+      /* Form */
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        color: var(--text);
+        background: var(--surface);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input[type="text"]:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.12);
+      }
+      .error-msg {
+        font-size: 13px;
+        color: var(--danger);
+        margin-bottom: 10px;
+        display: none;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        transition:
+          background 0.15s,
+          transform 0.1s;
+        text-align: center;
+      }
+      .btn:hover {
+        background: var(--surface2);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        border-color: var(--primary-dark);
+      }
+      .btn-block {
+        width: 100%;
+        display: block;
+      }
+      .btn-row {
+        display: flex;
+        gap: 10px;
+      }
+      .btn-row .btn {
+        flex: 1;
+      }
+
+      /* Instructions */
+      .instr-list {
+        list-style: none;
+      }
+      .instr-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .instr-list li:last-child {
+        border-bottom: none;
+      }
+      .instr-num {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Quiz meta bar */
+      .quiz-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .meta-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      .meta-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .meta-val {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        margin-top: 2px;
+      }
+
+      /* Timer bar */
+      .timer-bar-wrap {
+        height: 5px;
+        background: var(--surface2);
+        border-radius: 3px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+      .timer-bar {
+        height: 100%;
+        border-radius: 3px;
+        transition:
+          width 0.95s linear,
+          background-color 0.3s;
+        background: var(--primary);
+      }
+
+      /* Progress */
+      .progress-wrap {
+        height: 4px;
+        background: var(--surface2);
+        border-radius: 2px;
+        margin-bottom: 1.25rem;
+        overflow: hidden;
+      }
+      .progress-bar {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 2px;
+        transition: width 0.4s ease;
+      }
+
+      /* Question */
+      .q-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .q-text {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
+      }
+
+      /* Options */
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 1.25rem;
+      }
+      .opt-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        color: var(--text);
+        cursor: pointer;
+        text-align: left;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        width: 100%;
+      }
+      .opt-btn:hover:not(.disabled) {
+        border-color: var(--primary);
+        background: var(--primary-light);
+      }
+      .opt-key {
+        width: 28px;
+        height: 28px;
+        border-radius: var(--radius-sm);
+        background: var(--surface2);
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--text-muted);
+      }
+      .opt-btn.selected {
+        border-color: var(--primary);
+        background: var(--primary-light);
+      }
+      .opt-btn.selected .opt-key {
+        background: var(--primary);
+        color: #fff;
+      }
+      .opt-btn.correct {
+        border-color: var(--success);
+        background: var(--success-light);
+      }
+      .opt-btn.correct .opt-key {
+        background: var(--success);
+        color: #fff;
+      }
+      .opt-btn.wrong {
+        border-color: var(--danger);
+        background: var(--danger-light);
+      }
+      .opt-btn.wrong .opt-key {
+        background: var(--danger);
+        color: #fff;
+      }
+      .opt-btn.disabled {
+        cursor: default;
+        pointer-events: none;
+      }
+
+      /* Result */
+      .result-hero {
+        text-align: center;
+        padding: 1rem 0 0.5rem;
+      }
+      .score-ring {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 4px solid;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+      }
+      .score-ring.pass {
+        border-color: var(--success);
+        background: var(--success-light);
+      }
+      .score-ring.fail {
+        border-color: var(--danger);
+        background: var(--danger-light);
+      }
+      .score-big {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .score-ring.pass .score-big {
+        color: var(--success);
+      }
+      .score-ring.fail .score-big {
+        color: var(--danger);
+      }
+      .score-denom {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+      .verdict {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .verdict.pass {
+        color: var(--success);
+      }
+      .verdict.fail {
+        color: var(--danger);
+      }
+      .verdict-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 1rem 0;
+      }
+      .stat-box {
+        background: var(--surface2);
+        border-radius: var(--radius-sm);
+        padding: 10px 8px;
+        text-align: center;
+      }
+      .stat-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .stat-val {
+        font-size: 20px;
+        font-weight: 800;
+        margin-top: 3px;
+      }
+      .stat-val.green {
+        color: var(--success);
+      }
+      .stat-val.red {
+        color: var(--danger);
+      }
+      .stat-val.blue {
+        color: var(--primary);
+      }
+
+      /* Review */
+      .section-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text);
+      }
+      .review-item {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .review-item:last-child {
+        border-bottom: none;
+      }
+      .review-q {
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 5px;
+        line-height: 1.4;
+      }
+      .review-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .review-chip {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .chip-correct {
+        background: var(--success-light);
+        color: var(--success);
+      }
+      .chip-wrong {
+        background: var(--danger-light);
+        color: var(--danger);
+      }
+      .chip-skipped {
+        background: var(--surface2);
+        color: var(--text-muted);
+      }
+      .chip-answer {
+        background: var(--primary-light);
+        color: var(--primary-dark);
+      }
+
+      /* Stored notice */
+      .stored-notice {
+        font-size: 12px;
+        color: var(--text-muted);
+        background: var(--surface2);
+        border-radius: var(--radius-sm);
+        padding: 8px 14px;
+        margin-top: 6px;
+        text-align: center;
+        border: 1px solid var(--border);
+      }
+
+      /* Screen toggle */
+      .screen {
+        display: none;
+      }
+      .screen.active {
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .quiz-meta {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @keyframes glowMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal">
+      <!-- ===================== LOGIN ===================== -->
+      <div class="screen active" id="screen-login">
+        <div class="portal-header">
+          <div class="portal-logo">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"
+              />
+            </svg>
+          </div>
+          <div class="portal-title">Quiz & Evaluation Portal</div>
+          <div class="portal-sub">Online Assessment System</div>
+        </div>
+        <div class="card">
+          <div class="badge badge-blue">Student Login</div>
+          <div class="form-group">
+            <label>Student ID</label>
+            <input
+              type="text"
+              id="student-id"
+              placeholder="e.g. STU2024001"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="student-name"
+              placeholder="e.g. Arjun Sharma"
+              autocomplete="off"
+            />
+          </div>
+          <div class="error-msg" id="login-error">
+            Please enter both Student ID and Full Name.
+          </div>
+          <button class="btn btn-primary btn-block" onclick="handleLogin()">
+            Continue to Instructions →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== INSTRUCTIONS ===================== -->
+      <div class="screen" id="screen-instructions">
+        <div class="portal-header">
+          <div class="portal-title">Quiz Instructions</div>
+          <div class="portal-sub" id="instr-welcome"></div>
+        </div>
+        <div class="card">
+          <ul class="instr-list">
+            <li>
+              <span class="instr-num">1</span>The quiz consists of
+              <strong>10 multiple-choice questions</strong>.
+            </li>
+            <li>
+              <span class="instr-num">2</span>Each question has
+              <strong>4 options</strong> — select only one answer.
+            </li>
+            <li>
+              <span class="instr-num">3</span>Each correct answer carries
+              <strong>1 mark</strong>. No negative marking.
+            </li>
+            <li>
+              <span class="instr-num">4</span>Each question has a
+              <strong>20-second timer</strong>. Unanswered questions score 0.
+            </li>
+            <li>
+              <span class="instr-num">5</span>Pass mark is
+              <strong>6 out of 10 (60%)</strong>.
+            </li>
+            <li>
+              <span class="instr-num">6</span>Do not refresh or close the window
+              during the quiz.
+            </li>
+            <li>
+              <span class="instr-num">7</span>Results are auto-evaluated and
+              saved at the end.
+            </li>
+          </ul>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="showScreen('login')">← Back</button>
+          <button class="btn btn-primary" onclick="startQuiz()">
+            Start Quiz →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== QUIZ ===================== -->
+      <div class="screen" id="screen-quiz">
+        <div class="quiz-meta">
+          <div class="meta-box">
+            <div class="meta-label">Question</div>
+            <div class="meta-val" id="q-counter">1 / 10</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Score</div>
+            <div class="meta-val" id="q-score">0</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Time</div>
+            <div class="meta-val" id="q-timer">20s</div>
+          </div>
+        </div>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timer-bar" style="width: 100%"></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar" style="width: 10%"></div>
+        </div>
+        <div class="card">
+          <div class="q-label" id="q-label">Question 1 of 10</div>
+          <div class="q-text" id="q-text"></div>
+          <div class="options" id="options"></div>
+          <button
+            class="btn btn-primary btn-block"
+            id="next-btn"
+            onclick="nextQuestion()"
+            style="display: none"
+          >
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== RESULT ===================== -->
+      <div class="screen" id="screen-result">
+        <div class="portal-header">
+          <div class="portal-title">Your Results</div>
+          <div class="portal-sub" id="result-student"></div>
+        </div>
+        <div class="card result-hero">
+          <div class="score-ring" id="score-ring">
+            <div class="score-big" id="score-big">0</div>
+            <div class="score-denom">out of 10</div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+          <div class="verdict-sub" id="verdict-sub"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div class="stat-val green" id="res-correct">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Wrong</div>
+            <div class="stat-val red" id="res-wrong">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Skipped</div>
+            <div class="stat-val" id="res-skipped">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Percentage</div>
+            <div class="stat-val blue" id="res-pct">0%</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">Answer Review</div>
+          <div id="review-list"></div>
+        </div>
+        <div class="stored-notice" id="stored-notice"></div>
+        <div class="btn-row" style="margin-top: 1rem">
+          <button class="btn" onclick="downloadResult()">
+            ⬇ Download Result (.txt)
+          </button>
+          <button class="btn btn-primary" onclick="resetPortal()">
+            Take Again
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- end .portal -->
+
+    <script>
+      const QUESTIONS = [
+        {
+          q: "Which statement about Java is TRUE?",
+          opts: [
+            "Java supports multiple inheritance using classes",
+            "Java supports multiple inheritance using interfaces",
+            "Java does not support inheritance",
+            "Java only supports single-level inheritance",
+          ],
+          ans: 1,
+        },
+
+        {
+          q: "What will be the output?\nint x = 10;\nSystem.out.println(x++ + ++x);",
+          opts: ["21", "22", "20", "23"],
+          ans: 1,
+        },
+
+        {
+          q: "Which concept is achieved using method overriding?",
+          opts: [
+            "Compile-time polymorphism",
+            "Runtime polymorphism",
+            "Encapsulation",
+            "Abstraction",
+          ],
+          ans: 1,
+        },
+
+        {
+          q: "Which of the following is NOT true about constructors?",
+          opts: [
+            "Constructor has same name as class",
+            "Constructor can have return type",
+            "Constructor is called when object is created",
+            "Constructor can be overloaded",
+          ],
+          ans: 1,
+        },
+
+        {
+          q: "What will happen if 'main' method is not static?",
+          opts: [
+            "Program compiles but does not run",
+            "Program runs normally",
+            "Compilation error",
+            "Runtime error",
+          ],
+          ans: 0,
+        },
+
+        {
+          q: "Which access modifier has the highest restriction?",
+          opts: ["public", "protected", "default", "private"],
+          ans: 3,
+        },
+
+        {
+          q: 'What is the output?\nSystem.out.println(10 + 20 + "Java" + 30 + 40);',
+          opts: ["30Java3040", "30Java70", "1020Java3040", "Java3040"],
+          ans: 0,
+        },
+
+        {
+          q: "Which keyword is used to prevent method overriding?",
+          opts: ["static", "final", "const", "abstract"],
+          ans: 1,
+        },
+
+        {
+          q: "Which of the following is an example of abstraction?",
+          opts: [
+            "Using private variables",
+            "Using interfaces",
+            "Using loops",
+            "Using arrays",
+          ],
+          ans: 1,
+        },
+
+        {
+          q: 'What will be the output?\nString s1 = "Java";\nString s2 = new String("Java");\nSystem.out.println(s1 == s2);',
+          opts: ["true", "false", "Compilation error", "Runtime error"],
+          ans: 1,
+        },
+      ];
+      const PASS_MARK = 6;
+      const TIMER_SECS = 20;
+      const KEYS = ["A", "B", "C", "D"];
+
+      let studentId = "",
+        studentName = "";
+      let currentQ = 0,
+        score = 0,
+        userAnswers = [];
+      let timerInterval = null,
+        timeLeft = TIMER_SECS,
+        answered = false;
+
+      function showScreen(id) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("screen-" + id).classList.add("active");
+      }
+
+      function handleLogin() {
+        const id = document.getElementById("student-id").value.trim();
+        const name = document.getElementById("student-name").value.trim();
+        const err = document.getElementById("login-error");
+        if (!id || !name) {
+          err.style.display = "block";
+          return;
+        }
+        err.style.display = "none";
+        studentId = id;
+        studentName = name;
+        document.getElementById("instr-welcome").textContent =
+          "Welcome, " + name + "  ·  ID: " + id;
+        showScreen("instructions");
+      }
+
+      function startQuiz() {
+        currentQ = 0;
+        score = 0;
+        userAnswers = [];
+        showScreen("quiz");
+        loadQuestion();
+      }
+
+      function loadQuestion() {
+        answered = false;
+        const q = QUESTIONS[currentQ];
+        document.getElementById("q-counter").textContent =
+          currentQ + 1 + " / 10";
+        document.getElementById("q-score").textContent = score;
+        document.getElementById("q-label").textContent =
+          "Question " + (currentQ + 1) + " of 10";
+        document.getElementById("q-text").textContent = q.q;
+        document.getElementById("progress-bar").style.width =
+          ((currentQ + 1) / 10) * 100 + "%";
+        document.getElementById("next-btn").style.display = "none";
+
+        const grid = document.getElementById("options");
+        grid.innerHTML = "";
+        q.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = '<span class="opt-key">' + KEYS[i] + "</span>" + opt;
+          btn.onclick = () => selectOption(i);
+          grid.appendChild(btn);
+        });
+
+        startTimer();
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = TIMER_SECS;
+        updateTimer();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateTimer();
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            autoSkip();
+          }
+        }, 1000);
+      }
+
+      function updateTimer() {
+        document.getElementById("q-timer").textContent = timeLeft + "s";
+        const pct = (timeLeft / TIMER_SECS) * 100;
+        const bar = document.getElementById("timer-bar");
+        bar.style.width = pct + "%";
+        bar.style.backgroundColor =
+          pct > 50 ? "#185FA5" : pct > 25 ? "#BA7517" : "#A32D2D";
+      }
+
+      function selectOption(idx) {
+        if (answered) return;
+        answered = true;
+        clearInterval(timerInterval);
+        lockOptions(idx, false);
+      }
+
+      function autoSkip() {
+        if (answered) return;
+        answered = true;
+        userAnswers.push({
+          chosen: -1,
+          correct: QUESTIONS[currentQ].ans,
+          skipped: true,
+        });
+        const btns = document.querySelectorAll(".opt-btn");
+        btns.forEach((b) => b.classList.add("disabled"));
+        btns[QUESTIONS[currentQ].ans].classList.add("correct");
+        const nb = document.getElementById("next-btn");
+        nb.style.display = "block";
+        nb.textContent =
+          currentQ < 9
+            ? "Time Up — Next Question →"
+            : "Time Up — See Results →";
+      }
+
+      function lockOptions(chosenIdx, skipped) {
+        const correct = QUESTIONS[currentQ].ans;
+        const btns = document.querySelectorAll(".opt-btn");
+        btns.forEach((b) => b.classList.add("disabled"));
+        if (!skipped) {
+          if (chosenIdx === correct) {
+            btns[chosenIdx].classList.add("correct");
+            score++;
+          } else {
+            btns[chosenIdx].classList.add("wrong");
+            btns[correct].classList.add("correct");
+          }
+          userAnswers.push({
+            chosen: chosenIdx,
+            correct: correct,
+            skipped: false,
+          });
+        }
+        document.getElementById("q-score").textContent = score;
+        const nb = document.getElementById("next-btn");
+        nb.style.display = "block";
+        nb.textContent = currentQ < 9 ? "Next Question →" : "See Results →";
+      }
+
+      function nextQuestion() {
+        currentQ++;
+        if (currentQ < 10) loadQuestion();
+        else showResults();
+      }
+
+      function showResults() {
+        clearInterval(timerInterval);
+        showScreen("result");
+        const pass = score >= PASS_MARK;
+        const wrong = userAnswers.filter(
+          (a) => !a.skipped && a.chosen !== a.correct,
+        ).length;
+        const skipped = userAnswers.filter((a) => a.skipped).length;
+        const pct = Math.round((score / 10) * 100);
+
+        document.getElementById("result-student").textContent =
+          studentName + "  ·  " + studentId;
+        document.getElementById("score-big").textContent = score;
+        document.getElementById("score-ring").className =
+          "score-ring " + (pass ? "pass" : "fail");
+        const v = document.getElementById("verdict");
+        v.textContent = pass ? "PASS" : "FAIL";
+        v.className = "verdict " + (pass ? "pass" : "fail");
+        document.getElementById("verdict-sub").textContent = pass
+          ? "Congratulations! You have passed the quiz."
+          : "You scored below the pass mark of 6. Better luck next time!";
+        document.getElementById("res-correct").textContent = score;
+        document.getElementById("res-wrong").textContent = wrong;
+        document.getElementById("res-skipped").textContent = skipped;
+        document.getElementById("res-pct").textContent = pct + "%";
+
+        const list = document.getElementById("review-list");
+        list.innerHTML = "";
+        QUESTIONS.forEach((q, i) => {
+          const ua = userAnswers[i];
+          const isCorrect = !ua.skipped && ua.chosen === ua.correct;
+          const div = document.createElement("div");
+          div.className = "review-item";
+          let chips = "";
+          if (ua.skipped) {
+            chips =
+              '<span class="review-chip chip-skipped">Skipped / Time Up</span>' +
+              '<span class="review-chip chip-answer">Correct: ' +
+              KEYS[ua.correct] +
+              ". " +
+              q.opts[ua.correct] +
+              "</span>";
+          } else if (isCorrect) {
+            chips =
+              '<span class="review-chip chip-correct">Correct: ' +
+              KEYS[ua.chosen] +
+              ". " +
+              q.opts[ua.chosen] +
+              "</span>";
+          } else {
+            chips =
+              '<span class="review-chip chip-wrong">Your: ' +
+              KEYS[ua.chosen] +
+              ". " +
+              q.opts[ua.chosen] +
+              "</span>" +
+              '<span class="review-chip chip-answer">Correct: ' +
+              KEYS[ua.correct] +
+              ". " +
+              q.opts[ua.correct] +
+              "</span>";
+          }
+          div.innerHTML =
+            '<div class="review-q">' +
+            (i + 1) +
+            ". " +
+            q.q +
+            '</div><div class="review-row">' +
+            chips +
+            "</div>";
+          list.appendChild(div);
+        });
+
+        const ts = new Date().toLocaleString();
+        document.getElementById("stored-notice").textContent =
+          "Result saved  |  " +
+          studentName +
+          "  |  " +
+          studentId +
+          "  |  Score: " +
+          score +
+          "/10  |  " +
+          (pass ? "PASS" : "FAIL") +
+          "  |  " +
+          ts;
+
+        // Also submit to Java backend if running locally
+        fetch("/api/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body:
+            "id=" +
+            encodeURIComponent(studentId) +
+            "&name=" +
+            encodeURIComponent(studentName) +
+            "&answers=" +
+            userAnswers.map((a) => a.chosen).join(","),
+        }).catch(() => {
+          /* backend not running — standalone mode */
+        });
+      }
+
+      function downloadResult() {
+        const pass = score >= PASS_MARK;
+        const wrong = userAnswers.filter(
+          (a) => !a.skipped && a.chosen !== a.correct,
+        ).length;
+        const skipped = userAnswers.filter((a) => a.skipped).length;
+        const pct = Math.round((score / 10) * 100);
+        let txt = "===========================================\n";
+        txt += "     ONLINE QUIZ & EVALUATION PORTAL\n";
+        txt += "===========================================\n\n";
+        txt += "Student ID      : " + studentId + "\n";
+        txt += "Student Name    : " + studentName + "\n";
+        txt += "Date & Time     : " + new Date().toLocaleString() + "\n\n";
+        txt += "-------------------------------------------\n";
+        txt += "  RESULT SUMMARY\n";
+        txt += "-------------------------------------------\n";
+        txt += "Score           : " + score + " / 10\n";
+        txt += "Percentage      : " + pct + "%\n";
+        txt += "Correct Answers : " + score + "\n";
+        txt += "Wrong Answers   : " + wrong + "\n";
+        txt += "Skipped         : " + skipped + "\n";
+        txt += "Verdict         : " + (pass ? "PASS ✓" : "FAIL ✗") + "\n\n";
+        txt += "-------------------------------------------\n";
+        txt += "  QUESTION-WISE REVIEW\n";
+        txt += "-------------------------------------------\n";
+        QUESTIONS.forEach((q, i) => {
+          const ua = userAnswers[i];
+          const isCorrect = !ua.skipped && ua.chosen === ua.correct;
+          txt += "\nQ" + (i + 1) + ". " + q.q + "\n";
+          txt +=
+            "   Your Answer   : " +
+            (ua.skipped
+              ? "Skipped / Time Up"
+              : KEYS[ua.chosen] + ". " + q.opts[ua.chosen]) +
+            "\n";
+          txt +=
+            "   Correct Answer: " +
+            KEYS[ua.correct] +
+            ". " +
+            q.opts[ua.correct] +
+            "\n";
+          txt +=
+            "   Status        : " +
+            (ua.skipped ? "SKIPPED" : isCorrect ? "CORRECT" : "WRONG") +
+            "\n";
+        });
+        txt += "\n===========================================\n";
+        txt += "  End of Report\n";
+        txt += "===========================================\n";
+        const blob = new Blob([txt], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "quiz_result_" + studentId + ".txt";
+        a.click();
+      }
+
+      function resetPortal() {
+        studentId = "";
+        studentName = "";
+        document.getElementById("student-id").value = "";
+        document.getElementById("student-name").value = "";
+        showScreen("login");
+      }
+
+      // Allow Enter key on login
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Enter" &&
+          document.getElementById("screen-login").classList.contains("active")
+        ) {
+          handleLogin();
+        }
+      });
+    </script>
+  </body>
+</html>

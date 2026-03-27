@@ -1,0 +1,75 @@
+===========================================
+     ONLINE QUIZ & EVALUATION PORTAL
+===========================================
+
+Student ID      : st458
+Student Name    : Anjanava
+Date & Time     : 3/28/2026, 12:08:35 AM
+
+-------------------------------------------
+  RESULT SUMMARY
+-------------------------------------------
+Score           : 5 / 10
+Percentage      : 50%
+Correct Answers : 5
+Wrong Answers   : 5
+Skipped         : 0
+Verdict         : FAIL ✗
+
+-------------------------------------------
+  QUESTION-WISE REVIEW
+-------------------------------------------
+
+Q1. What does HTML stand for?
+   Your Answer   : A. Hyper Text Markup Language
+   Correct Answer: A. Hyper Text Markup Language
+   Status        : CORRECT
+
+Q2. Which keyword is used to declare a variable in Java?
+   Your Answer   : D. define
+   Correct Answer: C. int / String (typed)
+   Status        : WRONG
+
+Q3. What is the correct syntax to print output in Java?
+   Your Answer   : C. System.out.println('Hello')
+   Correct Answer: C. System.out.println('Hello')
+   Status        : CORRECT
+
+Q4. Which data structure follows LIFO order?
+   Your Answer   : B. Stack
+   Correct Answer: B. Stack
+   Status        : CORRECT
+
+Q5. What is the default value of a boolean variable in Java?
+   Your Answer   : A. true
+   Correct Answer: D. false
+   Status        : WRONG
+
+Q6. Which CSS property is used to change text colour?
+   Your Answer   : A. font-color
+   Correct Answer: C. color
+   Status        : WRONG
+
+Q7. Which HTTP method is used to send data to a server?
+   Your Answer   : A. GET
+   Correct Answer: D. POST
+   Status        : WRONG
+
+Q8. What does OOP stand for?
+   Your Answer   : A. Object Oriented Programming
+   Correct Answer: A. Object Oriented Programming
+   Status        : CORRECT
+
+Q9. Which symbol is used for single-line comments in Java?
+   Your Answer   : A. #
+   Correct Answer: C. //
+   Status        : WRONG
+
+Q10. What file extension does a Java source file use?
+   Your Answer   : B. .java
+   Correct Answer: B. .java
+   Status        : CORRECT
+
+===========================================
+  End of Report
+===========================================
